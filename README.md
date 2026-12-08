@@ -30,7 +30,7 @@ Ren'Py playtest audit
 - highest encounter threat: act1_mine_breach hp=508 atk=188
 
 Dead-letter / balance queue:
-- routed combat act1_glitter_vein: attack option has no data/encounters/act1_glitter_vein.json, so it rolls against no enemies
+- routed combat act1_glitter_vein: attack option has no data/encounters/act1_glitter_vein.json, so no attack targets can be loaded
 playtest audit passed
 ```
 
@@ -38,7 +38,9 @@ Zero dead-letter hits means the source contains no explicit queue markers.
 Known label targets are checked separately. Neither count replaces a player
 walking the route. The encounter lines are the spread across all 14 encounter
 definitions, not across fights a player meets: so far only the tutorial fight
-is wired into the Act 1 route with encounter data.
+is wired into the Act 1 route with encounter data. In Glitter Vein the crew can
+coordinate suppressive fire or look for another route. A direct shot is available
+only when the encounter supplies a living target.
 
 ## Run it locally
 

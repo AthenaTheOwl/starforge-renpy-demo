@@ -73,6 +73,14 @@ init python:
 
         def resolve_attack(self, attacker_id, ability_name, target_key):
             """Roll d20 + attack vs target armor. Returns dict with results."""
+            if self.enemy_hp.get(target_key, 0) <= 0:
+                return {
+                    "hit": False, "crit": False, "damage": 0, "die_roll": None,
+                    "modifier": None, "total": None, "dc": None,
+                    "attacker": attacker_id, "target": target_key,
+                    "target_name": self.enemy_names.get(target_key, target_key),
+                    "target_alive": False,
+                }
             attacker_stat = 0
             if hasattr(store, 'party_manager'):
                 attacker_stat = store.party_manager.get_stat(attacker_id, "attack")

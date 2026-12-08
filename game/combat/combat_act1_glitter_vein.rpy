@@ -7,11 +7,15 @@ label combat_act1_glitter_vein:
 
     narrator "{i}The Glitter Vein mine is contested territory. Armed claim-jumpers block the way forward.{/i}"
 
+    $ _targets = _nc.get_living_enemy_keys()
+    if not _targets:
+        narrator "{i}There's no clear target for a direct shot.{/i}"
+
     menu:
         "Choose your approach:"
 
-        "Direct engagement — clear the corridor":
-            $ _result = _nc.resolve_attack("avyanna", "strike", "claim_jumper_1")
+        "Direct engagement — clear the corridor" if _targets:
+            $ _result = _nc.resolve_attack("avyanna", "strike", _targets[0])
             call screen dice_roll_screen
             if _result["hit"]:
                 narrator "{i}The strike connects. The corridor opens.{/i}"

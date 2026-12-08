@@ -19,18 +19,34 @@ def load_narrative_combat():
     return namespace["NarrativeCombat"], namespace
 
 
-def test_attack_on_combat_without_encounter_data_does_not_crash() -> None:
-    # act1_glitter_vein is routed (chapter 4) but has no encounter JSON, and
-    # its script attacks "claim_jumper_1"; resolve_attack used to raise KeyError on it.
-    assert not (GAME / "data" / "encounters" / "act1_glitter_vein.json").exists()
+def test_glitter_vein_has_no_direct_shot_or_roll():
     NarrativeCombat, namespace = load_narrative_combat()
+    combat = NarrativeCombat("act1_glitter_vein")
+    assert combat.get_living_enemy_keys() == []
+    namespace["_random"] = SimpleNamespace()  # An attempted roll would fail.
+    result = combat.resolve_attack("avyanna", "strike", "claim_jumper_1")
+    assert result["hit"] is False
+    assert result["die_roll"] is None
+    assert result["damage"] == 0
+    assert combat.heat == combat.enemy_hp == {}
+    assert combat.log == []
+    assert not hasattr(namespace["store"], "last_skill_check")
 
-    for roll in (20, 10, 1):  # crit hit, ordinary hit (attack 0 vs DC 10), miss
-        namespace["_random"] = SimpleNamespace(randint=lambda low, high, roll=roll: roll)
-        combat = NarrativeCombat("act1_glitter_vein")
 
-        result = combat.resolve_attack("avyanna", "strike", "claim_jumper_1")
+def test_tutorial_strike_still_scores_a_live_target_and_skips_a_defeated_one():
+    NarrativeCombat, namespace = load_narrative_combat()
+    combat = NarrativeCombat("act1_tutorial")
+    key = combat.get_living_enemy_keys()[0]
+    before = combat.enemy_hp[key]
+    namespace["_random"] = SimpleNamespace(randint=lambda low, high: 20)
+    hit = combat.resolve_attack("avyanna", "strike", key)
+    assert hit["crit"] and hit["hit"] and hit["damage"] > 0
+    assert combat.enemy_hp[key] == before - hit["damage"]
+    assert combat.heat["avyanna"] == 1
+    assert namespace["store"].last_skill_check["die_roll"] == 20
 
-        assert result["target_alive"] is False
-        assert result["target_name"] == "claim_jumper_1"
-        assert combat.enemy_hp == {}
+    combat.enemy_hp[key] = 0
+    ignored = combat.resolve_attack("avyanna", "strike", key)
+    assert ignored["die_roll"] is None and ignored["damage"] == 0
+    assert combat.heat["avyanna"] == 1
+    assert combat.log == [hit]

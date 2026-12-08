@@ -75,7 +75,7 @@ def main() -> int:
         if f"combat_{route_id}" in attack_labels and route_id not in encounters:
             warnings.append(
                 f"routed combat {route_id}: attack option has no data/encounters/{route_id}.json, "
-                "so it rolls against no enemies"
+                "so no attack targets can be loaded"
             )
 
     print("Ren'Py playtest audit")
