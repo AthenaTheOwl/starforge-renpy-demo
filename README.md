@@ -12,6 +12,16 @@ Active development lives in a private workshop. This public copy is the curated 
 
 ## Try it
 
+Download and extract the [project ZIP](https://github.com/AthenaTheOwl/starforge-renpy-demo/archive/refs/heads/main.zip) and the [Ren’Py 8.5.2 SDK](https://www.renpy.org/release/8.5.2). From the project folder containing `game`, run the SDK executable with the current folder as its argument. On Windows:
+
+```powershell
+& 'C:\path\to\renpy-8.5.2-sdk\renpy.exe' .
+```
+
+Choose **New Game** to open the public Act 1 route. The prologue starts with the Guild Concord boarding form. You can also [read the opening manuscript](https://github.com/AthenaTheOwl/starforge-narrative-tools/blob/main/prose/act1/00_prologue_floors_not_thrones.md) before downloading the SDK.
+
+## Inspect the route
+
 No engine needed for this part. The playtest audit collects every label, checks that routed scene and combat labels exist, and greps for explicit dead-letter/queue markers:
 
 ```powershell
