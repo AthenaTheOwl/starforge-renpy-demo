@@ -1,4 +1,4 @@
-# Verification scope — October 18, 2026
+# Verification scope: October 18, 2026
 
 The strict local gate passed with Ren'Py 8.5.2:
 
